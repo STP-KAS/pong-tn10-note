@@ -130,11 +130,29 @@ Two JSON files were actually passed. One set `fee_sompi` to 250,000,000. One set
 
 **Open offer.** A restarted host does not take the existing offer back. Waiting does not settle it. Creating another set does, and it spends another 10 KAS set. **A.**
 
+## Local node, 1 December 2026
+
+The desk Testnet-10 node was synced for this pass. The probe named that node and stayed on it: kaspad 2.1.0, UTXO index, full accepted-chain API, sink age under one second. Both fee buckets were 100 sompi. This is still one node. It is not a second observer and not a network-unique count.
+
+A restarted host follower on that node advanced a journal whose score had been frozen since the night before. Checkpoints continued for the whole wait. While this host was only waiting, the earlier freeze did not repeat. **A.**
+
+The guest's invitation was from the night before, so it was older than the tag's one-hour recovery window. The tag's recovery for that case is a cancel by the guest side. The client signed `cancel invitation` for 3,071,000 sompi. That fee equals the relay minimum. Priority mass was 30,710. `ceil(30710 * 100000 / 1000) = 3071000`. Logged cap 50,000,000, cap not hit, one ack. No blank-line approval was on the log before that signature. The busy-menu wait key had been sent in the same second. **A** for the signature, the fee, and the missing approval line. **B** for attributing it to that recovery branch rather than the menu key.
+
+The next signature was a queue restore, 3,216,400 sompi, one ack, cap not hit. The set then read Available, and the session was marked recovered. **A.**
+
+The next match reused those available sets. It did not create another 10 KAS queue. The guest reservation signed 6,435,700 sompi. Priority mass 64,357, relay minimum 5,644,400, same rate and same logged cap, cap not hit. `ceil(64357 * 100000 / 1000) = 6435700`. One ack. **A.**
+
+That guest journal then stopped being rewritten for 120 seconds. Its session stayed at "reservation submitted." The host journal on the same node kept its checkpoints and stored no new lobby. Host signatures stayed 0. Start submits stayed 0. **A.**
+
+A new guest process opened that same journal and signed nothing. About 20 seconds later the set was Reserved and the session was Invitation. The reservation had reached this node's book. The first guest process had stopped before it wrote that down. The waiting host had already been stopped, and a restarted host does not enter an existing lobby, so no start was signed on this pass either. **A** for the replay phases and the zero new signatures. **B** for the inclusion time relative to the host stop: the host's last checkpoint was earlier than the score where the restarted guest first showed Reserved.
+
+During that replay the guest `reorgs` counter rose. In the tag file that counter is one step per non-empty removed-hash batch. It is not a count of rolled-back games. **A** for the tag meaning. The rise itself is **A**. It is not a headline.
+
 ## What this does not say
 
 The fee market was quiet. The client paid the priority fee its own mass formula already produces at 100 sompi per mass, under the 50,000,000 sompi figure it logs as a cap. That is not evidence about a congested mempool.
 
-The lobby stall is a stopped host follower after a reservation the guest had already submitted. It is not a fee rejection and not a missing ack on the create or the reservation.
+The 30 November lobby stall is a stopped host follower after a reservation the guest had already submitted. The 1 December stall is the guest follower, on the synced local node, after its own reservation had already been acknowledged. Neither one is a fee rejection, and neither one is a missing ack on the create or the reservation. A later replay can still show the reservation in the book after the first process has stopped writing.
 
 One node's ack is not inclusion. This note has no second-node acceptance count and no network-unique count.
 
